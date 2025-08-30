@@ -1,0 +1,34 @@
+<h1>Historial de Transacciones</h1>
+
+<table mat-table [dataSource]="transacciones">
+    <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef> ID </th>
+        <td mat-cell *matCellDef="let tx"> {{tx.id}} </td>
+    </ng-container>
+    <ng-container matColumnDef="accountId">
+        <th mat-header-cell *matHeaderCellDef> Account ID </th>
+        <td mat-cell *matCellDef="let tx"> {{tx.accountId}} </td>
+    </ng-container>
+    <ng-container matColumnDef="fundId">
+        <th mat-header-cell *matHeaderCellDef> Fondo ID </th>
+        <td mat-cell *matCellDef="let tx"> {{tx.fundId}} </td>
+    </ng-container>
+    <ng-container matColumnDef="type">
+        <th mat-header-cell *matHeaderCellDef> Tipo </th>
+        <td mat-cell *matCellDef="let tx"> {{tx.type}} </td>
+    </ng-container>
+    <ng-container matColumnDef="amount">
+        <th mat-header-cell *matHeaderCellDef> Monto </th>
+        <td mat-cell *matCellDef="let tx"> {{tx.amount | currency:'COP'}} </td>
+    </ng-container>
+    <ng-container matColumnDef="timestamp">
+        <th mat-header-cell *matHeaderCellDef> Fecha </th>
+        <td mat-cell *matCellDef="let tx"> {{tx.timestamp | date}} </td>
+    </ng-container>
+    <ng-container matColumnDef="notificationMethod">
+        <th mat-header-cell *matHeaderCellDef> Notificación </th>
+        <td mat-cell *matCellDef="let tx"> {{tx.notificationMethod}} </td>
+    </ng-container>
+    <tr mat-header-row *matHeaderRowDef="['id', 'accountId', 'fundId', 'type', 'amount', 'timestamp', 'notificationMethod']"></tr>
+    <tr mat-row *matRowDef="let row; columns: ['id', 'accountId', 'fundId', 'type', 'amount', 'timestamp', 'notificationMethod'];"></tr>
+</table>

@@ -1,7 +1,13 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { FundsListComponent } from './funds/funds-list.component';
+import { TransactionsComponent } from './transactions/transactions.component';
 
-const routes: Routes = [];
+const routes: Routes = [
+  { path: '', redirectTo: '/funds', pathMatch: 'full' },
+  { path: 'funds', component: FundsListComponent },
+  { path: 'transactions', component: TransactionsComponent }
+];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
